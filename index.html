@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golden Lion Barbershop — Klasické střihy, pravý styl</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* ===== Added: CZ/EN switcher + new price list (does not override styles.css rules) ===== */
+:root{
+  --gl-gold:#c9a24b;
+  --gl-gold-dark:#8a6e36;
+  --gl-panel:#15110d;
+  --gl-panel-2:#1c1611;
+  --gl-text:#eee6d8;
+  --gl-text-dim:#b7ab98;
+}
+
+/* Language switch lives INSIDE the nav flow so it can never overlap other nav items */
+.lang-switch{
+  display:inline-flex;
+  align-items:center;
+  flex-shrink:0;
+  background:rgba(0,0,0,.25);
+  border:1px solid var(--gl-gold-dark);
+  border-radius:999px;
+  padding:3px;
+  margin-left:16px;
+}
+.lang-btn{
+  appearance:none;
+  border:none;
+  background:transparent;
+  color:var(--gl-text-dim);
+  font-family:'Jost',sans-serif;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.08em;
+  padding:6px 13px;
+  border-radius:999px;
+  cursor:pointer;
+  transition:background .2s ease,color .2s ease;
+  white-space:nowrap;
+}
+.lang-btn.active{ background:var(--gl-gold); color:#1a1510; }
+.lang-btn:not(.active):hover{ color:var(--gl-text); }
+
+/* Duplicate switch shown inside the mobile dropdown panel */
+.mobile-panel .lang-switch{ margin:6px 0 0; align-self:flex-start; }
+
+/* Price list layout */
+.price-tiers{ display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:36px; }
+@media (max-width:760px){ .price-tiers{ grid-template-columns:1fr; } }
+.price-tier{ background:var(--gl-panel); border:1px solid rgba(201,162,75,.25); border-radius:10px; padding:28px 26px; }
+.tier-title{ font-family:'Cinzel',serif; color:var(--gl-gold); font-size:16px; letter-spacing:.18em; margin:0 0 18px; text-align:center; }
+.price-rows{ display:flex; flex-direction:column; gap:12px; }
+.price-row{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding-bottom:12px; border-bottom:1px dashed rgba(201,162,75,.22); font-family:'Jost',sans-serif; }
+.price-row:last-child{ border-bottom:none; padding-bottom:0; }
+.price-row span:first-child{ color:var(--gl-text); font-size:15px; }
+.price-amt{ color:var(--gl-gold); font-weight:600; white-space:nowrap; }
+
+.experience-card{ margin-top:32px; background:linear-gradient(160deg,var(--gl-panel-2),var(--gl-panel)); border:1px solid var(--gl-gold); border-radius:10px; padding:32px 30px; }
+.experience-head{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
+.experience-head h3{ font-family:'Cinzel',serif; color:var(--gl-gold); font-size:20px; letter-spacing:.08em; margin:0; }
+.experience-price{ font-family:'Cinzel',serif; color:var(--gl-text); font-size:20px; font-weight:700; }
+.experience-list{ display:grid; grid-template-columns:1fr 1fr; gap:10px 24px; list-style:none; margin:0 0 18px; padding:0; }
+@media (max-width:560px){ .experience-list{ grid-template-columns:1fr; } }
+.experience-list li{ color:var(--gl-text); font-family:'Jost',sans-serif; font-size:14.5px; padding-left:16px; position:relative; }
+.experience-list li::before{ content:"—"; color:var(--gl-gold); position:absolute; left:0; }
+.experience-desc{ color:var(--gl-text-dim); font-style:italic; font-family:'Jost',sans-serif; margin:0; }
+
+.additional-service{ margin-top:28px; border-top:1px solid rgba(201,162,75,.25); padding-top:24px; }
+.additional-service h4{ font-family:'Cinzel',serif; color:var(--gl-gold); font-size:13px; letter-spacing:.16em; text-transform:uppercase; margin:0 0 14px; }
+.additional-rows{ display:flex; flex-direction:column; gap:10px; }
+.additional-row{ display:flex; flex-wrap:wrap; align-items:center; gap:12px; font-family:'Jost',sans-serif; color:var(--gl-text); font-size:14.5px; }
+.tier-tag{ font-family:'Cinzel',serif; color:var(--gl-gold-dark); font-size:11px; letter-spacing:.1em; border:1px solid var(--gl-gold-dark); border-radius:4px; padding:3px 8px; white-space:nowrap; }
+
+.choice.off{ opacity:.35; pointer-events:none; }
+.form-note{ color:var(--gl-text-dim); font-family:'Jost',sans-serif; font-size:12.5px; font-style:italic; margin:12px 0 0; }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav">
+  <a href="#home" class="nav-brand">
+    <img class="mark" src="images/logo.png" alt="Logo Golden Lion Barbershop">
+    Golden Lion
+  </a>
+  <div class="nav-links">
+    <!-- <a href="#services" data-i18n="nav.services">Služby</a> -->
+    <a href="#services" data-i18n="nav.pricelist">Ceník</a>
+    <a href="#barbers" data-i18n="nav.barbers">Holiči</a>
+    <a href="#gallery" data-i18n="nav.gallery">Galerie</a>
+    <a href="#about" data-i18n="nav.about">O nás</a>
+    <a href="#contact" data-i18n="nav.contact">Kontakt</a>
+  </div>
+  <a href="#booking" class="nav-cta" data-i18n="nav.cta">Rezervovat</a>
+  <div class="lang-switch">
+    <button type="button" class="lang-btn active" data-lang="cs">CZ</button>
+    <button type="button" class="lang-btn" data-lang="en">EN</button>
+  </div>
+  <button class="nav-toggle" id="navToggle" data-i18n-aria="nav.toggle.aria" aria-label="Otevřít menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-panel" id="mobilePanel">
+  <!-- <a href="#services" data-i18n="nav.services">Služby</a> -->
+  <a href="#services" data-i18n="nav.pricelist">Ceník</a>
+  <a href="#barbers" data-i18n="nav.barbers">Holiči</a>
+  <a href="#gallery" data-i18n="nav.gallery">Galerie</a>
+  <a href="#about" data-i18n="nav.about">O nás</a>
+  <a href="#contact" data-i18n="nav.contact">Kontakt</a>
+  <a href="#booking" class="nav-cta" data-i18n="nav.cta">Rezervovat</a>
+  <div class="lang-switch">
+    <button type="button" class="lang-btn active" data-lang="cs">CZ</button>
+    <button type="button" class="lang-btn" data-lang="en">EN</button>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="home">
+  <div class="hero-bg"></div>
+
+  <div class="wrap hero-content">
+    <div class="reveal in">
+      <img class="hero-logo" src="images/logo.png" alt="Logo Golden Lion Barbershop" style="margin-bottom:34px;">
+    </div>
+    <h1 class="reveal in"><span class="thin" data-i18n="hero.eyebrow">Založeno v Praze — Klasické střihy, pravý styl</span><span data-i18n-html="hero.title2">Precizní střihy.<br><em>Královský</em> styl.</span></h1>
+    <p class="hero-sub reveal in" data-i18n="hero.sub">Atmosféra soukromého klubu pro moderního gentlemana — holení horkým ručníkem, ostré přechody a řemeslná práce, na kterou si dáváme čas.</p>
+    <div class="hero-actions reveal in">
+      <a href="#booking" class="btn btn-solid" data-i18n="hero.book">Rezervovat termín</a>
+      <a href="#services" class="btn btn-outline" data-i18n="hero.viewservices">Zobrazit služby</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="ln"></div><span data-i18n="hero.scroll">Posunout</span></div>
+</header>
+
+<div class="strip">
+  <div class="strip-track">
+    <span data-i18n-html="strip.name"><b>Golden Lion</b> Holičství</span><span data-i18n="strip.cuts">Klasické střihy</span><span data-i18n="strip.style">Pravý styl</span><span data-i18n="strip.city">Praha</span>
+    <span data-i18n-html="strip.name"><b>Golden Lion</b> Holičství</span><span data-i18n="strip.cuts">Klasické střihy</span><span data-i18n="strip.style">Pravý styl</span><span data-i18n="strip.city">Praha</span>
+    <span data-i18n-html="strip.name"><b>Golden Lion</b> Holičství</span><span data-i18n="strip.cuts">Klasické střihy</span><span data-i18n="strip.style">Pravý styl</span><span data-i18n="strip.city">Praha</span>
+  </div>
+</div>
+
+<!-- ============ SERVICES / PRICE LIST ============ -->
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">GOLDEN LION BARBERSHOP</div>
+      <h2 data-i18n="services.heading">CENÍK</h2>
+    </div>
+
+    <div class="price-tiers">
+      <div class="price-tier reveal">
+        <h3 class="tier-title">JUNIOR BARBER</h3>
+        <div class="price-rows">
+          <div class="price-row"><span data-i18n="svc.haircut">Pánský střih</span><span class="price-amt">550 Kč</span></div>
+          <div class="price-row"><span data-i18n="svc.haircut_beard">Střih + vousy</span><span class="price-amt">750 Kč</span></div>
+          <div class="price-row"><span data-i18n="svc.beard_trim">Úprava vousů</span><span class="price-amt">350 Kč</span></div>
+          <div class="price-row"><span data-i18n="svc.machine_cut">Střih strojkem</span><span class="price-amt">400 Kč</span></div>
+          <div class="price-row"><span data-i18n="svc.kids">Dětský střih</span><span class="price-amt">450 Kč</span></div>
+          <div class="price-row"><span data-i18n="svc.grey">Střih + kamufláž šedin</span><span class="price-amt">950 Kč</span></div>
+          <div class="price-row"><span data-i18n="svc.perm">Bio trvalá</span><span class="price-amt" data-i18n="price.from2000">od 2 000 Kč</span></div>
+        </div>
+      </div>
+
+      <div class="price-tier reveal">
+        <h3 class="tier-title">SENIOR BARBER</h3>
+        <div class="price-rows">
+          <div class="price-row"><span data-i18n="svc.haircut">Pánský střih</span><span class="price-amt">700 Kč</span></div>
+          <div class="price-row"><span data-i18n="svc.haircut_beard">Střih + vousy</span><span class="price-amt">1 000 Kč</span></div>
+          <div class="price-row"><span data-i18n="svc.beard_trim">Úprava vousů</span><span class="price-amt">500 Kč</span></div>
+          <div class="price-row"><span data-i18n="svc.machine_cut">Střih strojkem</span><span class="price-amt">500 Kč</span></div>
+          <div class="price-row"><span data-i18n="svc.kids">Dětský střih</span><span class="price-amt">550 Kč</span></div>
+          <div class="price-row"><span data-i18n="svc.grey">Střih + kamufláž šedin</span><span class="price-amt">1 200 Kč</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="experience-card reveal">
+      <div class="experience-head">
+        <h3>👑 GOLDEN LION EXPERIENCE</h3>
+        <span class="experience-price">1 500 Kč</span>
+      </div>
+      <ul class="experience-list">
+        <li data-i18n="experience.item1">Pánský střih</li>
+        <li data-i18n="experience.item2">Úprava vousů</li>
+        <li data-i18n="experience.item3">Horký ručník</li>
+        <li data-i18n="experience.item4">Pleťová maska</li>
+        <li data-i18n="experience.item5">Depilace nosu a uší voskem</li>
+        <li data-i18n="experience.item6">Péče o vousy</li>
+        <li data-i18n="experience.item7">Prémiový styling vlasů</li>
+        <li data-i18n="experience.item8">Závěrečná aplikace kolínské</li>
+      </ul>
+      <p class="experience-desc" data-i18n="experience.desc">Kompletní prémiový grooming zážitek Golden Lion.</p>
+    </div>
+
+    <div class="additional-service reveal">
+      <h4 data-i18n="additional.heading">Doplňková služba</h4>
+      <div class="additional-rows">
+        <div class="additional-row"><span class="tier-tag">JUNIOR BARBER</span><span>Scissor Haircut / Střih nůžkami — 650 Kč</span></div>
+        <div class="additional-row"><span class="tier-tag">SENIOR BARBER</span><span>Scissor Haircut / Střih nůžkami — 800 Kč</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============ BARBERS ============ -->
+<section class="section" id="barbers">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow" data-i18n="barbers.eyebrow">Naši mistři</div>
+      <h2 data-i18n="barbers.heading">Mistři holiči</h2>
+      <p data-i18n="barbers.desc">Každý holič prošel roky tréninku podle staré školy, než poprvé usedl k platícímu klientovi.</p>
+    </div>
+  </div>
+  <div class="barbers-grid">
+
+    <div class="barber-card reveal">
+      <div class="barber-photo"><div class="swatch"></div>
+        <img src="images/olga_nosa.png" class="barber-img">
+      </div>
+      <div class="barber-info">
+        <div class="spec" data-i18n="barber1.spec">Mistr holička · Přechody a střihy</div>
+        <h3>Olga Nosa</h3>
+        <p data-i18n="barber1.desc">Precizní, trpělivá a proslulá přechody, které drží tvar celé týdny. Jistá ruka u každé židle.</p>
+        <a href="#booking" class="barber-link" data-i18n="barber1.link">Rezervovat u Olgy</a>
+      </div>
+    </div>
+
+    <div class="barber-card reveal">
+      <div class="barber-photo"><div class="swatch"></div>
+        <img src="images/mariana.png" class="barber-img">
+      </div>
+      <div class="barber-info">
+        <div class="spec" data-i18n="barber2.spec">Mistr holička · Vousy a styling</div>
+        <h3>Mariana</h3>
+        <p data-i18n="barber2.desc">Vyškolená v tradičním holení horkým ručníkem a tvarování vousů. Ke každému sezení přistupuje klidně a s důrazem na detail.</p>
+        <a href="#booking" class="barber-link" data-i18n="barber2.link">Rezervovat u Mariany</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="section" id="gallery">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow" data-i18n="gallery.eyebrow">Uvnitř salonu</div>
+      <h2 data-i18n="gallery.heading">Galerie</h2>
+      <p data-i18n="gallery.desc">Pohled na detaily — zbývající zástupné dlaždice nahraďte vlastními fotkami interiéru.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="gallery-grid">
+      <div class="g-item tall has-photo reveal"><div class="swatch" style="background-image:url('images/jpeg-87e92eb8.jpg')"></div>
+        <span class="tag" data-i18n="gallery.tag1">Přechody</span></div>
+      <div class="g-item wide reveal"><div class="swatch" style="background:linear-gradient(200deg,#221c15,#0a0908)"></div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#c9a24b" stroke-width="1.2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8.5L21 21M8.5 15.5L21 3"/></svg><span class="tag" data-i18n="gallery.tag2">Interiér</span></div>
+      <div class="g-item small has-photo reveal"><div class="swatch" style="background-image:url('images/jpeg-35c54d89.jpg')"></div>
+        <span class="tag" data-i18n="gallery.tag3">Detail vousů</span></div>
+      <div class="g-item small reveal"><div class="swatch" style="background:linear-gradient(220deg,#211a13,#0a0908)"></div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#c9a24b" stroke-width="1.2"><path d="M4 4l16 16M4 20L20 4" transform="rotate(20 12 12)"/></svg><span class="tag" data-i18n="gallery.tag4">Nástroje</span></div>
+      <div class="g-item wide has-photo reveal"><div class="swatch" style="background-image:url('images/jpeg-4d8c1b67.jpg')"></div>
+        <span class="tag" data-i18n="gallery.tag5">Při práci</span></div>
+      <div class="g-item tall reveal"><div class="swatch" style="background:linear-gradient(180deg,#1a1510,#0a0908)"></div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#c9a24b" stroke-width="1.2"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg><span class="tag" data-i18n="gallery.tag6">Atmosféra</span></div>
+    </div>
+  </div>
+</section>
+
+
+<div class="divider"></div>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="frame"></div>
+        <div class="swatch" style="background-image:url('images/olga_nosa.png')"></div>
+      </div>
+      <div class="about-copy">
+        <div class="eyebrow reveal" data-i18n="about.eyebrow">Náš příběh</div>
+        <p class="lead reveal" data-i18n="about.lead">„Nechtěli jsme otevřít salon. Chtěli jsme otevřít místnost, ve které muži skutečně chtějí sedět."</p>
+        <p class="reveal" data-i18n="about.p1">Golden Lion začal s jednou židlí a nevrlou břitvou ve sklepě na Vinohradech. Žádná rezervační appka, žádný playlist popových hitů — jen řemeslo, opakované den co den, dokud se z něj nestal standard.</p>
+        <p class="reveal" data-i18n="about.p2">Dnes má salon dvě židle a jedno pravidlo, které se nezměnilo: od židle neodejde nic, co by si holička sama nechtěla nechat. To je celá filozofie. Všechno ostatní je jen detail — dobrá káva, kožená křesla a dost ticha na to, abyste si opravdu odpočinuli.</p>
+        <div class="about-stats reveal">
+          <div><b>12+</b><span data-i18n="about.stat1">Let praxe</span></div>
+          <div><b>2</b><span data-i18n="about.stat2">Mistrů holičů</span></div>
+          <div><b>4.9</b><span data-i18n="about.stat3">Průměrné hodnocení</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BOOKING ============ -->
+<section class="section booking" id="booking">
+  <div class="wrap">
+    <div class="booking-grid reveal">
+      <div class="booking-side">
+        <div class="eyebrow" data-i18n="booking.eyebrow">Zarezervujte si židli</div>
+        <h2 data-i18n="booking.heading">Rezervace termínu</h2>
+        <p data-i18n="booking.desc">Vyberte si službu, holičku a čas, který vám vyhovuje. Židli vám podržíme.</p>
+
+        <div class="booking-info-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 8v4l3 3M12 2a10 10 0 100 20 10 10 0 000-20z"/></svg>
+          <div><b data-i18n="booking.info1.title">Termíny týž den</b><span data-i18n="booking.info1.sub">Často dostupné Út–So</span></div>
+        </div>
+        <div class="booking-info-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
+          <div><b>+420 222 987 654</b><span data-i18n="booking.info2.sub">Zavolejte pro potvrzení téhož dne</span></div>
+        </div>
+        <div class="booking-info-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div><b>Plzeňská 990/35, Praha 5</b><span data-i18n="booking.info3.sub">Praha 5 – Smíchov</span></div>
+        </div>
+      </div>
+
+      <div class="booking-form">
+        <div class="step-track">
+          <div class="step active" data-step="1"><div class="bar"><i></i></div><span class="lbl" data-i18n="step.service">Služba</span></div>
+          <div class="step" data-step="2"><div class="bar"><i></i></div><span class="lbl" data-i18n="step.barber">Holič</span></div>
+          <div class="step" data-step="3"><div class="bar"><i></i></div><span class="lbl" data-i18n="step.datetime">Datum a čas</span></div>
+          <div class="step" data-step="4"><div class="bar"><i></i></div><span class="lbl" data-i18n="step.confirm">Potvrzení</span></div>
+        </div>
+
+        <div class="form-panel active" data-panel="1">
+          <div class="choice-grid">
+            <div class="choice sel"><b data-i18n="svc.haircut">Pánský střih</b><span data-i18n="price.from550">od 550 Kč</span></div>
+            <div class="choice"><b data-i18n="svc.haircut_beard">Střih + vousy</b><span data-i18n="price.from750">od 750 Kč</span></div>
+            <div class="choice"><b data-i18n="svc.beard_trim">Úprava vousů</b><span data-i18n="price.from350">od 350 Kč</span></div>
+            <div class="choice"><b data-i18n="svc.machine_cut">Střih strojkem</b><span data-i18n="price.from400">od 400 Kč</span></div>
+            <div class="choice"><b data-i18n="svc.kids">Dětský střih</b><span data-i18n="price.from450">od 450 Kč</span></div>
+            <div class="choice"><b data-i18n="svc.grey">Střih + kamufláž šedin</b><span data-i18n="price.from950">od 950 Kč</span></div>
+            <div class="choice"><b data-i18n="svc.scissor">Střih nůžkami</b><span data-i18n="price.from650">od 650 Kč</span></div>
+            <div class="choice" data-only-barber="Mariana"><b data-i18n="svc.perm">Bio trvalá</b><span data-i18n="price.from2000">od 2 000 Kč</span></div>
+            <div class="choice"><b>👑 Golden Lion Experience</b><span>1 500 Kč</span></div>
+          </div>
+          <p class="form-note" data-i18n="booking.pricenote">Konečná cena závisí na zvoleném holiči (Junior/Senior Barber) — viz ceník výše.</p>
+          <div class="form-nav"><span></span><button class="btn btn-solid next-step" data-i18n="btn.continue">Pokračovat</button></div>
+        </div>
+
+        <div class="form-panel" data-panel="2">
+          <div class="choice-grid">
+            <div class="choice sel"><b>Olga Nosa</b><span data-i18n="barber1.spec.short">Přechody a střihy</span></div>
+            <div class="choice"><b>Mariana</b><span data-i18n="barber2.spec.short">Vousy a styling</span></div>
+          </div>
+          <div class="form-nav"><button class="btn btn-outline prev-step" data-i18n="btn.back">Zpět</button><button class="btn btn-solid next-step" data-i18n="btn.continue">Pokračovat</button></div>
+        </div>
+
+        <div class="form-panel" data-panel="3">
+          <input type="date" id="bookingDate">
+          <div class="time-grid">
+            <div class="time-slot sel">10:00</div><div class="time-slot">11:30</div><div class="time-slot">13:00</div><div class="time-slot">14:30</div>
+            <div class="time-slot">16:00</div><div class="time-slot">17:30</div><div class="time-slot">19:00</div><div class="time-slot">20:00</div>
+          </div>
+          <div class="form-nav"><button class="btn btn-outline prev-step" data-i18n="btn.back">Zpět</button><button class="btn btn-solid next-step" data-i18n="btn.continue">Pokračovat</button></div>
+        </div>
+
+        <div class="form-panel" data-panel="4">
+          <input type="text" data-i18n-placeholder="form.fullname" placeholder="Celé jméno">
+          <input type="tel" data-i18n-placeholder="form.phone" placeholder="Telefonní číslo">
+          <div class="confirm-box">
+            <div class="row"><span data-i18n="confirm.service">Služba</span><span id="sumService">Pánský střih — od 550 Kč</span></div>
+            <div class="row"><span data-i18n="confirm.barber">Holič</span><span id="sumBarber">Olga Nosa</span></div>
+            <div class="row"><span data-i18n="confirm.time">Čas</span><span id="sumTime">10:00</span></div>
+          </div>
+          <div class="form-nav"><button class="btn btn-outline prev-step" data-i18n="btn.back">Zpět</button><button class="btn btn-solid" id="confirmBtn" data-i18n="btn.confirm">Potvrdit rezervaci</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-map">
+    <iframe
+      src="https://www.google.com/maps?q=Plze%C5%88sk%C3%A1+990%2F35%2C+Praha+5&output=embed"
+      width="80%"
+      height="400"
+      style="border:0;"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+    <div class="contact-details">
+      <div class="eyebrow" data-i18n="contact.eyebrow">Najdete nás</div>
+      <h2 data-i18n="contact.heading">Navštivte nás</h2>
+      <div class="hours-table">
+        <div class="row"><span data-i18n="days.mon">Pondělí</span><span data-i18n="hours.closed">Zavřeno</span></div>
+        <div class="row"><span data-i18n="days.tuefri">Úterý – Pátek</span><span>10:00 – 20:00</span></div>
+        <div class="row"><span data-i18n="days.sat">Sobota</span><span>09:00 – 18:00</span></div>
+        <div class="row"><span data-i18n="days.sun">Neděle</span><span>11:00 – 16:00</span></div>
+      </div>
+      <div class="contact-links">
+        <a href="tel:+420222987654">+420 222 987 654</a>
+        <a href="mailto:hello@goldenlion.cz">hello@goldenlion.cz</a>
+        <a href="#">Instagram ↗</a>
+        <a href="#booking" data-i18n="contact.book">Rezervovat ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="images/logo.png" alt="Golden Lion Barbershop logo">
+          <span>GOLDEN LION<br><small style="font-size:10px;letter-spacing:.2em;color:#8a6e36">BARBERSHOP</small></span>
+        </div>
+        <p class="footer-desc" data-i18n="footer.desc">Klasické střihy, pravý styl — holičství s atmosférou soukromého klubu v srdci Prahy.</p>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.explore">Prozkoumat</h4>
+        <ul>
+          <li><a href="#services" data-i18n="nav.services">Ceník</a></li>
+          <li><a href="#barbers" data-i18n="nav.barbers">Holiči</a></li>
+          <li><a href="#gallery" data-i18n="nav.gallery">Galerie</a></li>
+          <li><a href="#about" data-i18n="nav.about">O nás</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.hours">Otevírací doba</h4>
+        <ul>
+          <li><a href="#contact" data-i18n="hours.tuefri">Út–Pá 10–20</a></li>
+          <li><a href="#contact" data-i18n="hours.sat">So 9–18</a></li>
+          <li><a href="#contact" data-i18n="hours.sun">Ne 11–16</a></li>
+          <li><a href="#contact" data-i18n="hours.mon">Po zavřeno</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.contact">Kontakt</h4>
+        <ul>
+          <li><a href="tel:+420222987654">+420 222 987 654</a></li>
+          <li><a href="mailto:hello@goldenlion.cz">hello@goldenlion.cz</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#booking" data-i18n="nav.cta">Rezervovat</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span data-i18n="footer.rights">© 2026 Golden Lion Barbershop. Všechna práva vyhrazena.</span>
+      <span>Plzeňská 990/35, Praha 5</span>
+    </div>
+  </div>
+</footer>
+  <script src="scripts.js"></script>
+</body>
+</html>
