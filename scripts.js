@@ -8,8 +8,8 @@ window.addEventListener('scroll',()=>{ nav.classList.toggle('scrolled', window.s
 // ===== Mobile menu =====
 const navToggle = document.getElementById('navToggle');
 const mobilePanel = document.getElementById('mobilePanel');
-navToggle.addEventListener('click',()=>{ mobilePanel.classList.toggle('open'); });
-mobilePanel.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mobilePanel.classList.remove('open')));
+navToggle.addEventListener('click',()=>{ const o=mobilePanel.classList.toggle('open'); navToggle.setAttribute('aria-expanded', o); });
+mobilePanel.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{ mobilePanel.classList.remove('open'); navToggle.setAttribute('aria-expanded','false'); }));
 
 // ===== Scroll reveal =====
 const io = new IntersectionObserver((entries)=>{
@@ -66,8 +66,13 @@ function updateSummary(){
   const time = document.querySelector('.time-slot.sel');
   if(service) document.getElementById('sumService').textContent = service.querySelector('b').textContent + ' — ' + service.querySelector('span').textContent;
   if(barber) document.getElementById('sumBarber').textContent = barber.querySelector('b').textContent;
-  if(time) document.getElementById('sumTime').textContent = time.textContent;
+  const date = document.getElementById('bookingDate').value;
+  if(time) document.getElementById('sumTime').textContent = (date ? date.split('-').reverse().join('. ') + ' · ' : '') + time.textContent;
 }
+
+const bookingDate = document.getElementById('bookingDate');
+bookingDate.min = new Date().toISOString().split('T')[0];
+bookingDate.addEventListener('change', updateSummary);
 
 document.getElementById('confirmBtn').addEventListener('click', ()=>{
   const btn = document.getElementById('confirmBtn');
@@ -87,7 +92,7 @@ const translations = {
     'hero.book':'Rezervovat termín','hero.viewservices':'Zobrazit služby','hero.scroll':'Posunout',
     'strip.name':'<b>Golden Lion</b> Holičství','strip.cuts':'Klasické střihy','strip.style':'Pravý styl','strip.city':'Praha',
     'services.heading':'CENÍK',
-    'svc.haircut':'Pánský střih','svc.haircut_beard':'Střih + vousy','svc.beard_trim':'Úprava vousů','svc.machine_cut':'Střih strojkem','svc.kids':'Dětský střih','svc.grey':'Střih + kamufláž šedin','svc.scissor':'Střih nůžkami','svc.perm':'Bio trvalá','price.from2000':'od 2 000 Kč',
+    'svc.haircut':'Pánský střih','svc.haircut_beard':'Střih + vousy','svc.beard_trim':'Úprava vousů','svc.machine_cut':'Střih strojkem','svc.kids':'Dětský střih','svc.grey':'Střih + kamufláž šedin','svc.scissor':'Střih nůžkami','svc.perm':'Bio trvalá','svc.experience':'👑 Golden Lion Experience','price.from2000':'od 2 000 Kč','price.1500':'1 500 Kč',
     'price.from550':'od 550 Kč','price.from750':'od 750 Kč','price.from350':'od 350 Kč','price.from400':'od 400 Kč','price.from450':'od 450 Kč','price.from950':'od 950 Kč','price.from650':'od 650 Kč',
     'booking.pricenote':'Konečná cena závisí na zvoleném holiči (Junior/Senior Barber) — viz ceník výše.',
     'experience.item1':'Pánský střih','experience.item2':'Úprava vousů','experience.item3':'Horký ručník','experience.item4':'Pleťová maska','experience.item5':'Depilace nosu a uší voskem','experience.item6':'Péče o vousy','experience.item7':'Prémiový styling vlasů','experience.item8':'Závěrečná aplikace kolínské',
@@ -98,8 +103,8 @@ const translations = {
     'barber1.desc':'Precizní, trpělivá a proslulá přechody, které drží tvar celé týdny. Jistá ruka u každé židle.','barber1.link':'Rezervovat u Olgy',
     'barber2.spec':'Mistr holička · Vousy a styling','barber2.spec.short':'Vousy a styling',
     'barber2.desc':'Vyškolená v tradičním holení horkým ručníkem a tvarování vousů. Ke každému sezení přistupuje klidně a s důrazem na detail.','barber2.link':'Rezervovat u Mariany',
-    'gallery.eyebrow':'Uvnitř salonu','gallery.heading':'Galerie','gallery.desc':'Pohled na detaily — zbývající zástupné dlaždice nahraďte vlastními fotkami interiéru.',
-    'gallery.tag1':'Přechody','gallery.tag2':'Interiér','gallery.tag3':'Detail vousů','gallery.tag4':'Nástroje','gallery.tag5':'Při práci','gallery.tag6':'Atmosféra',
+    'gallery.eyebrow':'Uvnitř salonu','gallery.heading':'Galerie','gallery.desc':'Pohled na detaily naší práce.',
+    'gallery.tag1':'Golden Lion','gallery.tag2':'Stylingové produkty','gallery.tag3':'Atmosféra',
     'about.eyebrow':'Náš příběh',
     'about.lead':'„Nechtěli jsme otevřít salon. Chtěli jsme otevřít místnost, ve které muži skutečně chtějí sedět."',
     'about.p1':'Golden Lion začal s jednou židlí a nevrlou břitvou ve sklepě na Vinohradech. Žádná rezervační appka, žádný playlist popových hitů — jen řemeslo, opakované den co den, dokud se z něj nestal standard.',
@@ -130,7 +135,7 @@ const translations = {
     'hero.book':'Book an Appointment','hero.viewservices':'View Services','hero.scroll':'Scroll',
     'strip.name':'<b>Golden Lion</b> Barbershop','strip.cuts':'Classic Cuts','strip.style':'Real Style','strip.city':'Prague',
     'services.heading':'PRICE LIST',
-    'svc.haircut':'Men’s Haircut','svc.haircut_beard':'Haircut + Beard','svc.beard_trim':'Beard Trim & Shape','svc.machine_cut':'Machine Cut','svc.kids':'Kids Haircut','svc.grey':'Haircut + Grey Camouflage','svc.scissor':'Scissor Haircut','svc.perm':'Bio Perm','price.from2000':'from 2 000 Kč',
+    'svc.haircut':'Men’s Haircut','svc.haircut_beard':'Haircut + Beard','svc.beard_trim':'Beard Trim & Shape','svc.machine_cut':'Machine Cut','svc.kids':'Kids Haircut','svc.grey':'Haircut + Grey Camouflage','svc.scissor':'Scissor Haircut','svc.perm':'Bio Perm','svc.experience':'👑 Golden Lion Experience','price.from2000':'from 2 000 Kč','price.1500':'1 500 Kč',
     'price.from550':'from 550 Kč','price.from750':'from 750 Kč','price.from350':'from 350 Kč','price.from400':'from 400 Kč','price.from450':'from 450 Kč','price.from950':'from 950 Kč','price.from650':'from 650 Kč',
     'booking.pricenote':'Final price depends on the barber tier selected (Junior/Senior Barber) — see the price list above.',
     'experience.item1':'Men’s Haircut','experience.item2':'Beard Trim & Shape','experience.item3':'Hot Towel','experience.item4':'Face Mask','experience.item5':'Nose & Ear Wax','experience.item6':'Beard Care','experience.item7':'Premium Hair Styling','experience.item8':'Cologne Finish',
@@ -141,8 +146,8 @@ const translations = {
     'barber1.desc':'Precise, patient, and known for fades that hold their shape for weeks. A steady hand in every chair.','barber1.link':'Book with Olga',
     'barber2.spec':'Master Barber · Beards & Styling','barber2.spec.short':'Beards & Styling',
     'barber2.desc':'Trained in traditional hot-towel shaves and beard shaping. She brings a calm, detail-focused approach to every session.','barber2.link':'Book with Mariana',
-    'gallery.eyebrow':'Inside the Shop','gallery.heading':'Gallery','gallery.desc':'A look at the details — replace the remaining placeholder tiles with your own interior photos.',
-    'gallery.tag1':'Fades','gallery.tag2':'Interior','gallery.tag3':'Beard Detail','gallery.tag4':'Tools','gallery.tag5':'At Work','gallery.tag6':'Atmosphere',
+    'gallery.eyebrow':'Inside the Shop','gallery.heading':'Gallery','gallery.desc':'A look at the details of our work.',
+    'gallery.tag1':'Golden Lion','gallery.tag2':'Styling products','gallery.tag3':'Atmosphere',
     'about.eyebrow':'Our Story',
     'about.lead':'“We didn’t want to open a barbershop. We wanted to open a room men actually want to sit in.”',
     'about.p1':'Golden Lion started with one chair and a stubborn razor in a basement in Vinohrady. No booking app, no pop-hits playlist — just craft, repeated day after day until it became the standard.',
