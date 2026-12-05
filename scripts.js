@@ -82,7 +82,7 @@ const translations = {
     'nav.services':'Služby','nav.pricelist':'Ceník','nav.barbers':'Holiči','nav.gallery':'Galerie','nav.about':'O nás','nav.contact':'Kontakt','nav.cta':'Rezervovat',
     'nav.toggle.aria':'Otevřít menu',
     'hero.eyebrow':'Založeno v Praze — Klasické střihy, pravý styl',
-    'hero.title2':'TEST TEST Precizní střihy.<br><em>Královský</em> styl.',
+    'hero.title2':'Precizní střihy.<br><em>Královský</em> styl.',
     'hero.sub':'Atmosféra soukromého klubu pro moderního gentlemana — holení horkým ručníkem, ostré přechody a řemeslná práce, na kterou si dáváme čas.',
     'hero.book':'Rezervovat termín','hero.viewservices':'Zobrazit služby','hero.scroll':'Posunout',
     'strip.name':'<b>Golden Lion</b> Holičství','strip.cuts':'Klasické střihy','strip.style':'Pravý styl','strip.city':'Praha',
