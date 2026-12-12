@@ -60,8 +60,8 @@ const translations = {
     'about.stat1':'Let praxe','about.stat2':'Mistrů holičů','about.stat3':'Průměrné hodnocení',
 
     'contact.eyebrow':'Najdete nás','contact.heading':'Navštivte nás','contact.book':'Rezervovat ↗',
-    'days.mon':'Pondělí','days.tuefri':'Úterý – Pátek','days.sat':'Sobota','days.sun':'Neděle','hours.closed':'Zavřeno',
-    'hours.tuefri':'Út–Pá 10–20','hours.sat':'So 9–18','hours.sun':'Ne 11–16','hours.mon':'Po zavřeno',
+    'days.monfri':'Pondělí – Pátek','days.sat':'Sobota','days.sun':'Neděle','hours.closed':'Zavřeno',
+    'hours.monfri':'Po–Pá 10–21','hours.sat':'So 11–21','hours.sun':'Ne zavřeno',
     'footer.desc':'Klasické střihy, pravý styl — holičství s atmosférou soukromého klubu v srdci Prahy.',
     'footer.explore':'Prozkoumat','footer.hours':'Otevírací doba','footer.contact':'Kontakt',
     'footer.rights':'© 2026 Golden Lion Barbershop. Všechna práva vyhrazena.'
@@ -95,8 +95,8 @@ const translations = {
     'about.stat1':'Years of experience','about.stat2':'Master barbers','about.stat3':'Average rating',
 
     'contact.eyebrow':'Find Us','contact.heading':'Visit Us','contact.book':'Book Now ↗',
-    'days.mon':'Monday','days.tuefri':'Tuesday – Friday','days.sat':'Saturday','days.sun':'Sunday','hours.closed':'Closed',
-    'hours.tuefri':'Tue–Fri 10–20','hours.sat':'Sat 9–18','hours.sun':'Sun 11–16','hours.mon':'Mon Closed',
+    'days.monfri':'Monday – Friday','days.sat':'Saturday','days.sun':'Sunday','hours.closed':'Closed',
+    'hours.monfri':'Mon–Fri 10–21','hours.sat':'Sat 11–21','hours.sun':'Sun Closed',
     'footer.desc':'Classic cuts, real style — a barbershop with a private-club atmosphere in the heart of Prague.',
     'footer.explore':'Explore','footer.hours':'Opening Hours','footer.contact':'Contact',
     'footer.rights':'© 2026 Golden Lion Barbershop. All rights reserved.'
